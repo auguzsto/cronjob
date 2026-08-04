@@ -53,13 +53,18 @@ toScheduler() is used to set the task's period in cron format (* * * * *).
 
 onTask() is the method that will be executed.
 
-## Turn on the service
+## Up service
 ```
 vendor/bin/cronjob start
 ```
 Done! Your scheduling service is up and running.
 
 # Commands
+## Turn on the service
+```
+vendor/bin/cronjob stop
+```
+
 ## Turn off the service
 ```
 vendor/bin/cronjob stop
@@ -73,4 +78,9 @@ vendor/bin/cronjob schedules ExampleTask
 ## View all scheduler errors
 ```
 vendor/bin/cronjob errors
+```
+
+## Run task manually
+```
+vendor/bin/cronjob run ExampleTask
 ```
