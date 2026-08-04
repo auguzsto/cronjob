@@ -95,4 +95,26 @@ class BinTest extends TestCase
         $this->assertEquals("Oops... Looks like you typed something wrong. That command doesn't exist.", $output[0]);
     }
 
+    public function testReturnsTaskNotFound(): void
+    {
+        $bin = self::BIN;
+        exec("php $bin run tasknotfound", $output);
+        $this->assertEquals("tasknotfound not found.", $output[0]);
+    }
+
+    public function testCatchExceptionRunTask(): void
+    {
+        $bin = self::BIN;
+        exec("php $bin run ThrowExceptionTask", $output[0]);
+        $this->assertStringContainsString("DivisionByZeroError: Division by zero", json_encode($output[0]));
+    }
+
+    public function testRunTask(): void
+    {
+        $bin = self::BIN;
+        exec("php $bin run ConsumerTask", $output);
+        $this->assertEquals("Task completed", $output[0]);
+        $this->assertTrue(file_exists("consumer_task.txt"));
+    }
+
 }

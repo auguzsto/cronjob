@@ -19,7 +19,8 @@ $commands = [
     2 => "create",
     3 => "stop",
     4 => "schedules",
-    5 => "errors"
+    5 => "errors",
+    6 => "run"
 ];
 
 $input = $argv[1];
@@ -113,4 +114,25 @@ function errors(array $argv = []): string
     }
 
     return $errors;
+}
+
+function run(array $argv = []): string
+{
+    try {
+        $taskname = $argv[2];
+        $CRONJOB_TASKS_DIR = $_SERVER["CRONJOB_TASKS_DIR"];
+        $taskfile = $CRONJOB_TASKS_DIR . "/$taskname.php";
+
+        if (!file_exists($taskfile)) {
+            return "$taskname not found.";
+        }
+        
+        require_once $taskfile;
+        $taskclass = new $taskname();
+        $taskclass::onTask();
+
+        return "Task completed";
+    } catch (\Throwable $th) {
+        throw $th;
+    }
 }
